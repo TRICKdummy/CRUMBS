@@ -22,7 +22,7 @@ jobs:
           pyinstaller --windowed --onefile --name "CRUMBS_MAC" main.py
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: Crumbs-Mac-App
           path: dist/CRUMBS_MAC.app
