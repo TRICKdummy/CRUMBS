@@ -1,0 +1,28 @@
+name: Build Mac App
+on: [push] # Se lance à chaque fois que tu envoies du code
+
+jobs:
+  build:
+    runs-on: macos-latest # C'est ici qu'on demande le serveur Mac !
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          pip install pygame pyinstaller
+
+      - name: Build with PyInstaller
+        run: |
+          pyinstaller --windowed --onefile --name "CRUMBS_MAC" main.py
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: Crumbs-Mac-App
+          path: dist/CRUMBS_MAC.app
